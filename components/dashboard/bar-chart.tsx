@@ -18,21 +18,20 @@ export function BarChart({
         aria-label={`${title}: ${bars
           .map((bar) => `${bar.label} ${bar.value}`)
           .join(", ")}`}
-        className="mt-6 flex h-48 items-end gap-3"
+        className="mt-6 flex h-56 items-stretch gap-3"
       >
         {bars.map((bar) => (
-          <div
-            key={bar.label}
-            className="flex h-full min-w-0 flex-1 flex-col justify-end gap-2"
-          >
-            <span className="text-center text-sm font-semibold">
+          <div key={bar.label} className="flex min-w-0 flex-1 flex-col gap-2">
+            <span className="shrink-0 text-center text-sm font-semibold">
               {bar.value}
             </span>
-            <div
-              className="w-full rounded-t-lg bg-crimson"
-              style={{ height: `${Math.max((bar.value / max) * 100, 3)}%` }}
-            />
-            <span className="truncate text-center text-xs text-ink/70">
+            <div className="flex min-h-0 flex-1 items-end">
+              <div
+                className="w-full rounded-t-lg bg-crimson"
+                style={{ height: `${Math.max((bar.value / max) * 100, 3)}%` }}
+              />
+            </div>
+            <span className="shrink-0 truncate text-center text-xs leading-5 text-ink/70">
               {bar.label}
             </span>
           </div>
