@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+    --font-heading: var(--font-fraunces);
+    --font-sans: var(--font-nunito);
+    --color-crimson: #B3122E;
+    --color-crimson-dark: #8A0E23;
+    --color-ink: #2A1A1F;
+    --color-blush: #FDEEEE;
+    --color-rose: #F8D7DA;
+    --color-cream: #FFF9F7;
+    --color-sage: #1F6F5C;
+    --color-sage-soft: #E3F1EC;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #FFF9F7;
+    --foreground: #2A1A1F;
+    --card: #FFFFFF;
+    --card-foreground: #2A1A1F;
+    --popover: #FFFFFF;
+    --popover-foreground: #2A1A1F;
+    --primary: #B3122E;
+    --primary-foreground: #FFFFFF;
+    --secondary: #FDEEEE;
+    --secondary-foreground: #8A0E23;
+    --muted: #F6EBEA;
+    --muted-foreground: #6E5A5F;
+    --accent: #FDEEEE;
+    --accent-foreground: #8A0E23;
+    --destructive: #B3122E;
+    --border: #EBD9DA;
+    --input: #E2CBCD;
+    --ring: #B3122E;
+    --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-cream font-sans text-ink;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2, h3 {
+    @apply font-heading;
+  }
+}
+
+/* One heading style shared by every section on every page. */
+.section-title {
+  @apply font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl;
+}
+
+.section-lead {
+  @apply mt-3 max-w-2xl text-base leading-7 text-ink/70;
+}
+
+@keyframes pulse-beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.beat {
+  animation: pulse-beat 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
