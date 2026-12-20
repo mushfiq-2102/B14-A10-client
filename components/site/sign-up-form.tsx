@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select } from "@/components/ui/select"
 import { GeoFields } from "@/components/site/geo-fields"
+import { clearApiToken } from "@/lib/api-client"
 import { authClient } from "@/lib/auth-client"
 import { authPathWithReturn } from "@/lib/auth-redirect"
 import { BLOOD_GROUPS } from "@/lib/blood"
@@ -59,6 +60,8 @@ export function SignUpForm({ returnTo }: { returnTo: string }) {
         return
       }
 
+      // Never reuse a token that belongs to a previous session.
+      clearApiToken()
       router.push(returnTo)
       router.refresh()
     } catch (caught) {
