@@ -1,10 +1,11 @@
+import { Reveal } from "@/components/site/motion"
 import { LinkButton } from "@/components/ui/link-button"
 
 export function Hero() {
   return (
     <section className="bg-blush">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:px-8 lg:py-24">
-        <div>
+        <Reveal>
           <p className="text-sm font-bold tracking-widest text-crimson uppercase">
             Every drop counts
           </p>
@@ -23,9 +24,10 @@ export function Hero() {
               Search Donors
             </LinkButton>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="mx-auto w-full max-w-md" aria-hidden="true">
+        <Reveal delay={0.15} className="mx-auto w-full max-w-md">
+        <div aria-hidden="true">
           <svg viewBox="0 0 400 400" className="w-full">
             <circle cx="200" cy="200" r="190" fill="#F8D7DA" />
             <circle cx="200" cy="200" r="140" fill="#FDEEEE" />
@@ -52,6 +54,7 @@ export function Hero() {
             />
           </svg>
         </div>
+        </Reveal>
       </div>
     </section>
   )

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react"
 import { PhoneIcon } from "lucide-react"
 
+import { Reveal } from "@/components/site/motion"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -20,7 +21,7 @@ export function ContactSection() {
   return (
     <section className="bg-blush py-16 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-        <div>
+        <Reveal>
           <h2 className="section-title">Contact us</h2>
           <p className="section-lead">
             Questions about donating or requesting blood? Send us a message or
@@ -32,8 +33,9 @@ export function ContactSection() {
             </span>
             +880 1700-000000
           </p>
-        </div>
+        </Reveal>
 
+        <Reveal delay={0.12}>
         <form
           onSubmit={handleSubmit}
           className="space-y-4 rounded-2xl border bg-white p-6"
@@ -59,6 +61,7 @@ export function ContactSection() {
             </p>
           ) : null}
         </form>
+        </Reveal>
       </div>
     </section>
   )

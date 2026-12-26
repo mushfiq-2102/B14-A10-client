@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/site/motion"
 import { RequestCard } from "@/components/site/request-card"
 import { loadPendingRequests } from "@/lib/donation-data"
 
@@ -24,8 +25,10 @@ export default async function DonationRequestsPage() {
         </p>
       ) : (
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {requests.map((request) => (
-            <RequestCard key={request.id} request={request} />
+          {requests.map((request, index) => (
+            <Reveal key={request.id} delay={(index % 3) * 0.07} className="h-full">
+              <RequestCard request={request} />
+            </Reveal>
           ))}
         </div>
       )}

@@ -1,6 +1,7 @@
 import { ClipboardListIcon, HandCoinsIcon, UsersIcon } from "lucide-react"
 
 import { BarChart } from "@/components/dashboard/bar-chart"
+import { RequestsOverTimeChart } from "@/components/dashboard/requests-over-time-chart"
 import { DonationRequestTable } from "@/components/dashboard/donation-request-table"
 import { StatCard } from "@/components/dashboard/stat-card"
 import { LinkButton } from "@/components/ui/link-button"
@@ -84,13 +85,7 @@ export default async function DashboardHomePage() {
                 value: summary.requestsByStatus[status],
               }))}
             />
-            <BarChart
-              title="Requests in the last 7 days"
-              bars={summary.requestsPerDay.map((day) => ({
-                label: day.date.slice(5),
-                value: day.count,
-              }))}
-            />
+            <RequestsOverTimeChart data={summary.requestsOverTime} />
           </div>
         </>
       ) : (

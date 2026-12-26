@@ -1,18 +1,25 @@
+import type { ReactNode } from "react"
+
 /** Accessible CSS bar chart: each bar has a visible value and a text label. */
 export function BarChart({
   title,
   bars,
+  action,
 }: {
   title: string
   bars: { label: string; value: number }[]
+  action?: ReactNode
 }) {
   const max = Math.max(1, ...bars.map((bar) => bar.value))
 
   return (
-    <figure className="rounded-2xl border bg-white p-6">
-      <figcaption className="font-heading text-lg font-semibold">
-        {title}
-      </figcaption>
+    <figure className="h-full rounded-2xl border bg-white p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <figcaption className="font-heading text-lg font-semibold">
+          {title}
+        </figcaption>
+        {action}
+      </div>
       <div
         role="img"
         aria-label={`${title}: ${bars

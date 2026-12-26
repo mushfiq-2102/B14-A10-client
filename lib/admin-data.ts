@@ -13,7 +13,29 @@ export interface DashboardSummary {
   totalRequests: number
   totalFundingMinor: number
   requestsByStatus: Record<DonationStatus, number>
-  requestsPerDay: { date: string; count: number }[]
+  requestsOverTime: {
+    daily: TimePoint[]
+    weekly: TimePoint[]
+    monthly: TimePoint[]
+  }
+}
+
+export interface TimePoint {
+  label: string
+  count: number
+}
+
+function normalizeSeries(value: unknown): TimePoint[] {
+  if (!Array.isArray(value)) return []
+
+  return value
+    .filter(
+      (row): row is { label: string; count: unknown } =>
+        typeof row === "object" &&
+        row !== null &&
+        typeof (row as { label?: unknown }).label === "string"
+    )
+    .map((row) => ({ label: row.label, count: toCount(row.count) }))
 }
 
 const toCount = (value: unknown) =>
@@ -37,26 +59,16 @@ export async function loadDashboardSummary(): Promise<DashboardSummary | null> {
       if (isDonationStatus(key)) requestsByStatus[key] = toCount(value)
     }
 
-    const requestsPerDay = Array.isArray(data.requestsPerDay)
-      ? data.requestsPerDay
-          .filter(
-            (row: unknown): row is { date: string; count: number } =>
-              typeof row === "object" &&
-              row !== null &&
-              typeof (row as { date?: unknown }).date === "string"
-          )
-          .map((row: { date: string; count: number }) => ({
-            date: row.date,
-            count: toCount(row.count),
-          }))
-      : []
-
     return {
       totalDonors: toCount(data.totalDonors),
       totalRequests: toCount(data.totalRequests),
       totalFundingMinor: toCount(data.totalFunding?.amountMinor),
       requestsByStatus,
-      requestsPerDay,
+      requestsOverTime: {
+        daily: normalizeSeries(data.requestsOverTime?.daily),
+        weekly: normalizeSeries(data.requestsOverTime?.weekly),
+        monthly: normalizeSeries(data.requestsOverTime?.monthly),
+      },
     }
   } catch {
     return null

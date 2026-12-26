@@ -1,12 +1,13 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { MailIcon, MapPinIcon, SearchIcon } from "lucide-react"
+import { DownloadIcon, MailIcon, MapPinIcon, SearchIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Select } from "@/components/ui/select"
 import { GeoFields } from "@/components/site/geo-fields"
+import { Reveal } from "@/components/site/motion"
 import { UserAvatar } from "@/components/site/user-avatar"
 import { BLOOD_GROUPS } from "@/lib/blood"
 
@@ -25,6 +26,12 @@ export function DonorSearch() {
   const [geo, setGeo] = useState({ district: "", upazila: "" })
   // `null` until the first search: the page shows no donors by default.
   const [donors, setDonors] = useState<Donor[] | null>(null)
+  // The criteria used for the shown results (the form may change afterwards).
+  const [searched, setSearched] = useState<{
+    bloodGroup: string
+    district: string
+    upazila: string
+  } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
 
@@ -50,11 +57,48 @@ export function DonorSearch() {
       }
 
       setDonors(body.data as Donor[])
+      setSearched({ bloodGroup, district: geo.district, upazila: geo.upazila })
     } catch {
       setError("Could not reach the server. Please try again.")
     } finally {
       setPending(false)
     }
+  }
+
+  /** Builds a PDF of the current results in the browser and downloads it. */
+  async function downloadPdf() {
+    if (!donors || donors.length === 0 || !searched) return
+
+    // Loaded on demand so the PDF libraries stay out of the main bundle.
+    const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+      import("jspdf"),
+      import("jspdf-autotable"),
+    ])
+
+    const doc = new jsPDF()
+    doc.setFontSize(18)
+    doc.text("LifeDrop - Donor search results", 14, 18)
+    doc.setFontSize(11)
+    doc.text(
+      `Blood group: ${searched.bloodGroup}   Area: ${searched.upazila}, ${searched.district}`,
+      14,
+      26
+    )
+
+    autoTable(doc, {
+      startY: 32,
+      head: [["#", "Name", "Email", "Blood group", "Location"]],
+      body: donors.map((donor, index) => [
+        String(index + 1),
+        donor.name,
+        donor.email,
+        donor.bloodGroup,
+        `${donor.upazila}, ${donor.district}`,
+      ]),
+      headStyles: { fillColor: [179, 18, 46] },
+    })
+
+    doc.save(`donors-${searched.bloodGroup}-${searched.upazila}.pdf`)
   }
 
   return (
@@ -99,22 +143,28 @@ export function DonorSearch() {
 
       {donors !== null ? (
         <section aria-live="polite" className="mt-10">
-          <h2 className="font-heading text-2xl font-semibold">
-            {donors.length === 0
-              ? "No donors found"
-              : `${donors.length} donor${donors.length === 1 ? "" : "s"} found`}
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-heading text-2xl font-semibold">
+              {donors.length === 0
+                ? "No donors found"
+                : `${donors.length} donor${donors.length === 1 ? "" : "s"} found`}
+            </h2>
+            {donors.length > 0 ? (
+              <Button type="button" variant="outline" onClick={downloadPdf}>
+                <DownloadIcon data-icon="inline-start" />
+                Download PDF
+              </Button>
+            ) : null}
+          </div>
           {donors.length === 0 ? (
             <p className="mt-2 text-ink/70">
               Try a different blood group or area.
             </p>
           ) : (
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {donors.map((donor) => (
-                <article
-                  key={donor.id}
-                  className="flex h-full items-center gap-4 rounded-2xl border bg-white p-5"
-                >
+              {donors.map((donor, index) => (
+                <Reveal key={donor.id} delay={(index % 3) * 0.07} className="h-full">
+                <article className="flex h-full items-center gap-4 rounded-2xl border bg-white p-5">
                   <UserAvatar
                     name={donor.name}
                     image={donor.image}
@@ -137,6 +187,7 @@ export function DonorSearch() {
                     {donor.bloodGroup}
                   </span>
                 </article>
+                </Reveal>
               ))}
             </div>
           )}

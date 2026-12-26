@@ -33,6 +33,10 @@ volunteers moderate requests from a role-based dashboard.
   - *Everyone:* profile page (read-only until Edit is pressed; email never editable).
 - **JWT-protected API calls:** the browser exchanges its session for a short-lived
   JWT and sends it as a Bearer token.
+- **Optional tasks (all three done):**
+  - Scroll-reveal animations with `framer-motion` (respects the visitor's "reduce motion" setting).
+  - Download the donor search results as a PDF (`jspdf` + `jspdf-autotable`).
+  - Admin/volunteer dashboard chart of donation requests with a Daily / Weekly / Monthly toggle.
 - **AI blood donation chatbot** (Gemini) in the dashboard, with a medical-advice disclaimer.
 - **Responsive, accessible UI** with a consistent color theme, heading, and button style.
 
@@ -63,6 +67,8 @@ Other scripts: `npm run build`, `npm run start`, `npm run lint`, `npm run typech
 - `tailwindcss`, `@tailwindcss/postcss`, `tw-animate-css`, `shadcn` — styling
 - `@base-ui/react`, `class-variance-authority`, `cn`, `lucide-react` — UI components and icons
 - `better-auth` — authentication client
+- `framer-motion` — animations
+- `jspdf`, `jspdf-autotable` — PDF download of search results
 - `react-markdown`, `remark-gfm` — chatbot message rendering
 - `typescript`, `eslint`, `eslint-config-next`, `prettier`, `prettier-plugin-tailwindcss` — tooling
 
